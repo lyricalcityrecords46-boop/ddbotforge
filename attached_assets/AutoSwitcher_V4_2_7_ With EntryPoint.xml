@@ -1,0 +1,345 @@
+<xml xmlns="https://developers.google.com/blockly/xml" is_dbot="true" collection="false">
+  <variables>
+    <variable id="entryStartedVar">Entry-Started</variable>
+    <variable id="32abca8a7a114592ad">Stake</variable>
+    <variable id="d27ad35de543429381">Martingale-Stake</variable>
+    <variable id="03afa36968c14891aa">Prediction</variable>
+    <variable id="7fb2d13f0e9843e993">Trade-Direction</variable>
+    <variable id="ae3b45e0f13a4b14bf">Under-Prediction</variable>
+    <variable id="bc802af1712b470ea7">Martingale-Size</variable>
+    <variable id="5a336afa95eb4428a3">Over-Prediction</variable>
+  </variables>
+  <block type="trade_definition" id="d99e5d23bdd248e4b5" deletable="false" x="0" y="60">
+    <statement name="TRADE_OPTIONS">
+      <block type="trade_definition_market" id="06f3b27964814cf2a0" deletable="false" movable="false">
+        <field name="MARKET_LIST">synthetic_index</field>
+        <field name="SUBMARKET_LIST">random_index</field>
+        <field name="SYMBOL_LIST">R_75</field>
+        <next>
+          <block type="trade_definition_tradetype" id="214985f751b4431db3" deletable="false" movable="false">
+            <field name="TRADETYPECAT_LIST">digits</field>
+            <field name="TRADETYPE_LIST">overunder</field>
+            <next>
+              <block type="trade_definition_contracttype" id="935487aa07944745bd" deletable="false" movable="false">
+                <field name="TYPE_LIST">both</field>
+                <next>
+                  <block type="trade_definition_candleinterval" id="cfac6ede74b8409ab2" deletable="false" movable="false">
+                    <field name="CANDLEINTERVAL_LIST">60</field>
+                    <next>
+                      <block type="trade_definition_restartbuysell" id="fe1c733be5e549898c" deletable="false" movable="false">
+                        <field name="TIME_MACHINE_ENABLED">FALSE</field>
+                        <next>
+                          <block type="trade_definition_restartonerror" id="81e0ba5d24ab448aa2" deletable="false" movable="false">
+                            <field name="RESTARTONERROR">TRUE</field>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="INITIALIZATION">
+      <block type="variables_set" id="init_entry_started">
+        <field name="VAR" id="entryStartedVar">Entry-Started</field>
+        <value name="VALUE">
+          <block type="logic_boolean" id="entry_false">
+            <field name="BOOL">FALSE</field>
+          </block>
+        </value>
+        <next>
+          <block type="variables_set" id="42ef4a481f234ed29c">
+            <field name="VAR" id="32abca8a7a114592ad">Stake</field>
+            <value name="VALUE">
+              <block type="math_number" id="f332ddb679d54707b6">
+                <field name="NUM">0.85</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="fb82461ca574443da5">
+                <field name="VAR" id="03afa36968c14891aa">Prediction</field>
+                <value name="VALUE">
+                  <block type="math_number" id="50c91f9171a049479c">
+                    <field name="NUM">6</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="55cb497d65c249d49b">
+                    <field name="VAR" id="ae3b45e0f13a4b14bf">Under-Prediction</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="56a3e1bb83e0448faa">
+                        <field name="NUM">8</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="334dcf3a3c694b1abb">
+                        <field name="VAR" id="5a336afa95eb4428a3">Over-Prediction</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="bdde101db4d14c7da2">
+                            <field name="NUM">4</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="d05e912e6108484b95" collapsed="true">
+                            <field name="VAR" id="7fb2d13f0e9843e993">Trade-Direction</field>
+                            <value name="VALUE">
+                              <block type="math_number" id="d265b5515ede46db83">
+                                <field name="NUM">9</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="019ad1306df84943b4" collapsed="true">
+                                <field name="VAR" id="bc802af1712b470ea7">Martingale-Size</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="0e7f3bb6b26e41918b">
+                                    <field name="NUM">2</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="variables_set" id="602510a2ad7e45b2af" collapsed="true">
+                                    <field name="VAR" id="d27ad35de543429381">Martingale-Stake</field>
+                                    <value name="VALUE">
+                                      <block type="variables_get" id="46d064db972d4bf7a2">
+                                        <field name="VAR" id="32abca8a7a114592ad">Stake</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="SUBMARKET">
+      <block type="trade_definition_tradeoptions" id="5c2eba2a955943cead" collapsed="true">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" has_first_barrier="false" has_second_barrier="false" has_prediction="true"></mutation>
+        <field name="DURATIONTYPE_LIST">t</field>
+        <value name="DURATION">
+          <shadow type="math_number" id="ce979f5d2f3c40538e">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+        <value name="AMOUNT">
+          <block type="variables_get" id="49941044a6524a0484">
+            <field name="VAR" id="d27ad35de543429381">Martingale-Stake</field>
+          </block>
+        </value>
+        <value name="PREDICTION">
+          <shadow type="math_number_positive" id="7I_PT*!{IldZNA.of#`_" inline="true">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="variables_get" id="460886e16702436f93">
+            <field name="VAR" id="03afa36968c14891aa">Prediction</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="after_purchase" id="af944eef41e1435985" collapsed="true" x="803" y="60">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="controls_if" id="3164da4d062b45d68b">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+        <value name="IF0">
+          <block type="contract_check_result" id="7c77e781e2314c2d8a">
+            <field name="CHECK_RESULT">win</field>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="variables_set" id="ab229d3aff564ce3a1">
+            <field name="VAR" id="d27ad35de543429381">Martingale-Stake</field>
+            <value name="VALUE">
+              <block type="variables_get" id="5905652e92cb4f79bf">
+                <field name="VAR" id="32abca8a7a114592ad">Stake</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="02c4e284f693467786">
+                <field name="VAR" id="7fb2d13f0e9843e993">Trade-Direction</field>
+                <value name="VALUE">
+                  <block type="math_number" id="fe8a786961db4a82a5">
+                    <field name="NUM">9</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="aa73b3bba1ff46fea2">
+                    <field name="VAR" id="03afa36968c14891aa">Prediction</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="203dd4830a66471fb5">
+                        <field name="VAR" id="ae3b45e0f13a4b14bf">Under-Prediction</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="variables_set" id="2d9cbed81cf34a65b9">
+            <field name="VAR" id="d27ad35de543429381">Martingale-Stake</field>
+            <value name="VALUE">
+              <block type="math_arithmetic" id="dbabc8df3ebc43b299">
+                <field name="OP">MULTIPLY</field>
+                <value name="A">
+                  <block type="variables_get" id="3534c04e82e6471490">
+                    <field name="VAR" id="d27ad35de543429381">Martingale-Stake</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="variables_get" id="72847f31bfb94a69bf">
+                    <field name="VAR" id="bc802af1712b470ea7">Martingale-Size</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="2bcd4e0831e24300a8">
+                <field name="VAR" id="7fb2d13f0e9843e993">Trade-Direction</field>
+                <value name="VALUE">
+                  <block type="math_number" id="b06284839a9f42679c">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="0c1c25bc2ed047099f">
+                    <field name="VAR" id="03afa36968c14891aa">Prediction</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="07447d2e85654b73be">
+                        <field name="VAR" id="5a336afa95eb4428a3">Over-Prediction</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <next>
+          <block type="trade_again" id="2520b156cee3459b97"></block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="before_purchase" id="1829065df8cd43acac" deletable="false" x="0" y="1026">
+    <statement name="BEFOREPURCHASE_STACK">
+      <block type="controls_if" id="entry_started_or_trigger">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_compare" id="started_check">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="variables_get" id="get_started">
+                <field name="VAR" id="entryStartedVar">Entry-Started</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="logic_boolean" id="true_bool">
+                <field name="BOOL">TRUE</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="controls_if" id="direction_purchase_started" collapsed="true">
+            <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+            <value name="IF0">
+              <block type="logic_compare" id="direction_check_started">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="direction_get_started">
+                    <field name="VAR" id="7fb2d13f0e9843e993">Trade-Direction</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="direction_over_started">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="purchase" id="purchase_over_started">
+                <field name="PURCHASE_LIST">DIGITOVER</field>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="purchase" id="purchase_under_started">
+                <field name="PURCHASE_LIST">DIGITUNDER</field>
+              </block>
+            </statement>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="controls_if" id="entry_trigger_6">
+            <value name="IF0">
+              <block type="logic_compare" id="entry_last_digit_6">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="last_digit" id="last_digit_entry_6"></block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="entry_digit_6">
+                    <field name="NUM">4</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="variables_set" id="set_started_true">
+                <field name="VAR" id="entryStartedVar">Entry-Started</field>
+                <value name="VALUE">
+                  <block type="logic_boolean" id="set_true">
+                    <field name="BOOL">TRUE</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="controls_if" id="direction_purchase_entry" collapsed="true">
+                    <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+                    <value name="IF0">
+                      <block type="logic_compare" id="direction_check_entry">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="variables_get" id="direction_get_entry">
+                            <field name="VAR" id="7fb2d13f0e9843e993">Trade-Direction</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="direction_over_entry">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="purchase" id="purchase_over_entry">
+                        <field name="PURCHASE_LIST">DIGITOVER</field>
+                      </block>
+                    </statement>
+                    <statement name="ELSE">
+                      <block type="purchase" id="purchase_under_entry">
+                        <field name="PURCHASE_LIST">DIGITUNDER</field>
+                      </block>
+                    </statement>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>
